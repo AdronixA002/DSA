@@ -1,49 +1,92 @@
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.List;
+import java.util.Queue;
 
 class Solution223 {
-    public List<Integer> sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {
-        for (int i = 0; i < n; i++)
-            if (group[i] < 0)
-                group[i] = m + i;  // an item without a group is its own group
-        List<List<Integer>> beforeGroups = new ArrayList<>();  // the groups that must come before each group
-        for (int g = 0; g < m + n; g++)
-            beforeGroups.add(new ArrayList<>());
-        for (int i = 0; i < n; i++)
-            for (int j : beforeItems.get(i))
-                if (group[j] != group[i])
-                    beforeGroups.get(group[i]).add(group[j]);
+    private List<Integer> topoSort(List<List<Integer>> graph, int[] inDegree) {
+        int count = graph.size();
+        Queue<Integer> queue = new ArrayDeque<>();
+        List<Integer> order = new ArrayList<>(count);
 
-        List<Integer> items = toposort(beforeItems), groups = toposort(beforeGroups);
-        if (items.isEmpty() || groups.isEmpty())
-            return List.of();
-        int[] rank = new int[m + n];
-        for (int r = 0; r < m + n; r++)
-            rank[groups.get(r)] = r;
-        items.sort(Comparator.comparingInt(i -> rank[group[i]]));  // stable: the items of a group keep their order
-        return items;
+        for (int i = 0; i < count; i++) {
+            if (inDegree[i] == 0) {
+                queue.offer(i);
+            }
+        }
+
+        while (!queue.isEmpty()) {
+            int curr = queue.poll();
+            order.add(curr);
+            for (int neighbor : graph.get(curr)) {
+                if (--inDegree[neighbor] == 0) {
+                    queue.offer(neighbor);
+                }
+            }
+        }
+
+        return order.size() == count ? order : Collections.emptyList();
     }
 
-    private List<Integer> toposort(List<List<Integer>> before) {  // before.get(v): everything that must come before v
-        int n = before.size();
-        List<List<Integer>> after = new ArrayList<>();  // after.get(u): everything that waits for u
-        for (int v = 0; v < n; v++)
-            after.add(new ArrayList<>());
-        int[] need = new int[n];  // need[v]: how many v still waits for
-        List<Integer> ready = new ArrayList<>();
-        for (int v = 0; v < n; v++) {
-            need[v] = before.get(v).size();
-            for (int u : before.get(v))
-                after.get(u).add(v);
-            if (need[v] == 0)
-                ready.add(v);
+    public int[] sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {
+        int groupCount = m;
+        for (int i = 0; i < n; i++) {
+            if (group[i] == -1) {
+                group[i] = groupCount++;
+            }
         }
-        for (int k = 0; k < ready.size(); k++)  // the list grows while we walk it
-            for (int v : after.get(ready.get(k)))
-                if (--need[v] == 0)
-                    ready.add(v);
-        return ready.size() == n ? ready : List.of();  // a cycle leaves somebody waiting
+
+        List<List<Integer>> itemGraph = new ArrayList<>(n);
+        List<List<Integer>> groupGraph = new ArrayList<>(groupCount);
+        int[] itemInDegree = new int[n];
+        int[] groupInDegree = new int[groupCount];
+
+        for (int i = 0; i < n; i++) {
+            itemGraph.add(new ArrayList<>());
+        }
+        for (int g = 0; g < groupCount; g++) {
+            groupGraph.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < n; i++) {
+            int toGroup = group[i];
+            for (int prev : beforeItems.get(i)) {
+                itemGraph.get(prev).add(i);
+                itemInDegree[i]++;
+
+                int fromGroup = group[prev];
+                if (fromGroup != toGroup) {
+                    groupGraph.get(fromGroup).add(toGroup);
+                    groupInDegree[toGroup]++;
+                }
+            }
+        }
+
+        List<Integer> groupOrder = topoSort(groupGraph, groupInDegree);
+        List<Integer> itemOrder = topoSort(itemGraph, itemInDegree);
+
+        if (groupOrder.isEmpty() || itemOrder.isEmpty()) {
+            return new int[0];
+        }
+
+        List<List<Integer>> groupedItems = new ArrayList<>(groupCount);
+        for (int g = 0; g < groupCount; g++) {
+            groupedItems.add(new ArrayList<>());
+        }
+        for (int item : itemOrder) {
+            groupedItems.get(group[item]).add(item);
+        }
+
+        int[] ans = new int[n];
+        int pos = 0;
+        for (int g : groupOrder) {
+            for (int item : groupedItems.get(g)) {
+                ans[pos++] = item;
+            }
+        }
+
+        return ans;
     }
 }
 
