@@ -1,7 +1,7 @@
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-class Solution {
+class Solution340 {
     private record Group(long value, int count) {}  // how many starts have this value as their max / min
 
     public long subArrayRanges(int[] nums) {
