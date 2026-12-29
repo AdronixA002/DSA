@@ -1,4 +1,4 @@
-class Solution338 {
+class Solution238 {
     public long minimumCost(int[] nums, int[] cost, int k) {
         int n = nums.length;
         long[] N = new long[n + 1], S = new long[n + 1], dp = new long[n + 1];

@@ -1,6 +1,6 @@
 import java.util.Arrays;
 
-class Solution337 {
+class Solution237 {
     public int longestArithmetic(int[] nums) {
         int n = nums.length, m = n + 1;
         double[] d = new double[m];

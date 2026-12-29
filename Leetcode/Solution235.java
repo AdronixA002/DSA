@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-class Solution335 {
+class Solution235 {
     public int[][] findFarmland(int[][] land) {
         List<int[]> l = new ArrayList<>();
 

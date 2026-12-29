@@ -1,4 +1,4 @@
-class Solution345 {
+class Solution245 {
     public int flipLights(int n, int presses) {
         if(presses == 0){
             return 1;

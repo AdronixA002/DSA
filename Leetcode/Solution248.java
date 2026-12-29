@@ -1,4 +1,4 @@
-class Solution348 {
+class Solution248 {
     public int minLights(int[] lights) {
         int ans = 0, count = 0, n = lights.length;
 

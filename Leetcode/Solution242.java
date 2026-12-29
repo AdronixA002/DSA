@@ -1,6 +1,6 @@
 import java.util.Arrays;
 
-class Solution342 {
+class Solution242 {
     public int minDeletion(String s, int k) {
         byte[] ref = new byte[26];
 

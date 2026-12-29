@@ -1,6 +1,6 @@
 import java.util.Arrays;
 
-class Solution343 {
+class Solution243 {
     public long appealSum(String s) {
         int[] last = new int[26];
         Arrays.fill(last, -1);

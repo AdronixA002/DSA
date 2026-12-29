@@ -1,4 +1,4 @@
-class Solution344 {
+class Solution244 {
     public int bulbSwitch(int n) {
         return (int) Math.sqrt(n);
     }

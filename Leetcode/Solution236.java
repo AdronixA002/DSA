@@ -1,6 +1,6 @@
 import java.util.Arrays;
 
-class Solution336 {
+class Solution236 {
     public int longestSubarray(int[] nums) {
         int n = nums.length;
         int[] left = new int[n], right = new int[n];  // the non-decreasing run that ends at i, that starts at i

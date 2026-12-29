@@ -1,4 +1,4 @@
-class Solution341 {
+class Solution241 {
     private interface Next {
         boolean test(int end, int value);
     }

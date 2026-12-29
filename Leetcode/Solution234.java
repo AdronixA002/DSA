@@ -1,7 +1,7 @@
 import java.util.Arrays;
 import java.util.Collections;
 
-class Solution334 {
+class Solution234 {
     public int countPyramids(int[][] grid) {
         int[][] flipped = grid.clone();
         Collections.reverse(Arrays.asList(flipped));

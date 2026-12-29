@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-class Solution346 {
+class Solution246 {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
         boolean[] arr = new boolean[101];
 
